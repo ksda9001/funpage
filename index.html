@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TapBloom is a playful browser instrument with generative sound, kinetic visuals, and quick Cloudflare deployment."
+    />
+    <meta name="theme-color" content="#10151f" />
+    <title>TapBloom</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="TapBloom interactive sound canvas"></canvas>
+      <main class="shell">
+        <section class="brand" aria-label="TapBloom">
+          <p class="eyebrow">Generative rhythm toy</p>
+          <h1>TapBloom</h1>
+          <p class="status" id="statusText">Ready for a bright little loop.</p>
+        </section>
+
+        <section class="panel transport" aria-label="Controls">
+          <button class="icon-button primary" id="startButton" type="button" aria-label="Start audio" data-tooltip="Start audio">
+            <i data-lucide="play"></i>
+          </button>
+          <button class="icon-button" id="ambientButton" type="button" aria-label="Toggle ambient bed" data-tooltip="Ambient bed">
+            <i data-lucide="waves"></i>
+          </button>
+          <button class="icon-button" id="recordButton" type="button" aria-label="Record pattern" data-tooltip="Record pattern">
+            <i data-lucide="circle"></i>
+          </button>
+          <button class="icon-button" id="playbackButton" type="button" aria-label="Play recorded pattern" data-tooltip="Play recording">
+            <i data-lucide="repeat-2"></i>
+          </button>
+          <button class="icon-button" id="clearButton" type="button" aria-label="Clear visuals and recording" data-tooltip="Clear">
+            <i data-lucide="eraser"></i>
+          </button>
+        </section>
+
+        <section class="panel controls" aria-label="Sound controls">
+          <label class="control">
+            <span>Scale</span>
+            <select id="scaleSelect" aria-label="Scale">
+              <option value="pentatonic">Pentatonic</option>
+              <option value="lydian">Lydian</option>
+              <option value="minor">Minor</option>
+              <option value="chromatic">Chromatic</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>Tempo</span>
+            <input id="tempoSlider" type="range" min="72" max="156" value="108" aria-label="Tempo" />
+          </label>
+          <label class="toggle">
+            <input id="driftToggle" type="checkbox" checked />
+            <span>Drift</span>
+          </label>
+        </section>
+
+        <section class="note-strip" id="noteStrip" aria-label="Keyboard notes"></section>
+      </main>
+    </div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

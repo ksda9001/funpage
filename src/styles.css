@@ -1,0 +1,364 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #10151f;
+  color: #f8f7ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --surface: rgba(14, 20, 29, 0.72);
+  --surface-strong: rgba(248, 247, 255, 0.12);
+  --line: rgba(248, 247, 255, 0.18);
+  --text-soft: rgba(248, 247, 255, 0.72);
+  --pink: #f72585;
+  --cyan: #4cc9f0;
+  --yellow: #ffd166;
+  --green: #8ac926;
+  --orange: #ff6b35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  user-select: none;
+  touch-action: none;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  cursor: crosshair;
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "brand transport"
+    "notes controls";
+  gap: 14px;
+  align-items: end;
+  width: min(1160px, calc(100vw - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 42px) 0;
+  pointer-events: none;
+}
+
+.brand,
+.panel,
+.note-strip {
+  pointer-events: auto;
+}
+
+.brand {
+  grid-area: brand;
+  align-self: start;
+  max-width: min(680px, 100%);
+  padding-top: clamp(8px, 2vw, 22px);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--yellow);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  max-width: 100%;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-shadow:
+    0 0 24px rgba(76, 201, 240, 0.32),
+    0 8px 0 rgba(247, 37, 133, 0.2);
+}
+
+.status {
+  width: min(100%, 430px);
+  min-height: 1.8rem;
+  margin: 18px 0 0;
+  color: var(--text-soft);
+  font-size: clamp(0.98rem, 2vw, 1.12rem);
+  line-height: 1.45;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.transport {
+  grid-area: transport;
+  justify-self: end;
+  align-self: start;
+}
+
+.controls {
+  grid-area: controls;
+  justify-self: end;
+  min-width: min(100%, 400px);
+}
+
+.icon-button,
+.note-key {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #f8f7ff;
+  background: rgba(248, 247, 255, 0.08);
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.icon-button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.icon-button svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.3;
+}
+
+.icon-button:hover,
+.note-key:hover,
+.icon-button:focus-visible,
+.note-key:focus-visible {
+  border-color: rgba(255, 209, 102, 0.8);
+  background: rgba(255, 209, 102, 0.14);
+  outline: 0;
+  transform: translateY(-1px);
+}
+
+.icon-button.primary,
+.icon-button.active {
+  border-color: rgba(76, 201, 240, 0.82);
+  background: rgba(76, 201, 240, 0.18);
+  box-shadow: 0 0 24px rgba(76, 201, 240, 0.2);
+}
+
+.icon-button.recording {
+  border-color: rgba(247, 37, 133, 0.92);
+  background: rgba(247, 37, 133, 0.22);
+  box-shadow: 0 0 24px rgba(247, 37, 133, 0.24);
+}
+
+.icon-button::after {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  max-width: 160px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: #10151f;
+  background: #f8f7ff;
+  content: attr(data-tooltip);
+  font-size: 0.76rem;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease;
+  white-space: nowrap;
+}
+
+.icon-button:hover::after,
+.icon-button:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.control {
+  display: grid;
+  gap: 6px;
+  min-width: 118px;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.control select,
+.control input {
+  width: 100%;
+}
+
+select {
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #f8f7ff;
+  background: rgba(248, 247, 255, 0.08);
+  padding: 0 34px 0 12px;
+}
+
+input[type="range"] {
+  accent-color: var(--cyan);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-soft);
+  background: rgba(248, 247, 255, 0.08);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+
+.note-strip {
+  grid-area: notes;
+  display: grid;
+  grid-template-columns: repeat(18, minmax(28px, 1fr));
+  gap: 7px;
+  width: min(720px, 100%);
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 20, 29, 0.54);
+  backdrop-filter: blur(14px);
+}
+
+.note-key {
+  aspect-ratio: 1;
+  min-width: 0;
+  color: rgba(248, 247, 255, 0.84);
+  font-size: clamp(0.68rem, 1.7vw, 0.82rem);
+  font-weight: 800;
+}
+
+.note-key.active {
+  border-color: rgba(247, 37, 133, 0.9);
+  background: rgba(247, 37, 133, 0.24);
+  transform: translateY(-2px) scale(1.04);
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "transport"
+      "controls"
+      "notes";
+    align-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    max-width: 100%;
+  }
+
+  .transport,
+  .controls {
+    justify-self: stretch;
+  }
+
+  .transport {
+    justify-content: space-between;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    min-width: 0;
+  }
+
+  .note-strip {
+    grid-template-columns: repeat(9, minmax(28px, 1fr));
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100vw - 22px, 1160px);
+    padding: 14px 0;
+  }
+
+  h1 {
+    font-size: clamp(2.55rem, 12vw, 3.35rem);
+  }
+
+  .panel {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .toggle {
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-button,
+  .note-key,
+  .icon-button::after {
+    transition: none;
+  }
+}
