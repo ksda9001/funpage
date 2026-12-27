@@ -4,6 +4,17 @@ English · [简体中文](README.zh-CN.md)
 
 TapBloom is an original browser rhythm toy: click, drag, touch or press letter keys to trigger synthesized Web Audio notes and kinetic Canvas visuals. No borrowed samples or external artwork are included.
 
+## 60-second walkthrough: from silence to a loop
+
+After opening the local Vite address:
+
+1. Click **Start audio** to allow this page's AudioContext to start. Press individual letters such as Q, W or E (the key strip covers QWERTYUIOP / ASDFGHJKL / ZXCVBNM), or tap the stage. Expect original synthesized notes and corresponding visuals.
+2. Scale offers Pentatonic, Lydian, Minor and Chromatic. The Tempo slider covers 72–156 BPM. Change these and observe the feedback.
+3. Click Record pattern, play a few notes of your own, then stop recording. Play recording loops the current pattern; Clear resets the stage and recording.
+4. If silent, check Start audio, whether the tab is muted and media volume; on touch devices start with a user gesture. Reloading may lose the pattern because it is not stored as an audio file.
+
+Try a short rhythm of your own; no imported song or audio is required.
+
 ## Play
 
 - Select **Start audio** once to enable the browser AudioContext, then interact with the stage or note-key strip.
